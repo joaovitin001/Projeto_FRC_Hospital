@@ -1,0 +1,651 @@
+   
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Arial', sans-serif;
+                background: #000;
+                color: white;
+                overflow: hidden;
+            }
+
+            .presentation-container {
+                width: 100vw;
+                height: 100vh;
+                position: relative;
+            }
+
+            /* Slides - Sistema simplificado */
+            .slide {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                display: none;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .slide.active {
+                display: flex !important;
+            }
+
+            /* Slide 1 - Abertura */
+            .slide-1 {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+            }
+
+            .slide-1 h1 {
+                font-size: 4rem;
+                color: #ff0000;
+                margin-bottom: 2rem;
+                text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.7; }
+            }
+
+            .slide-1 .subtitle {
+                font-size: 1.5rem;
+                color: #fff;
+                margin-bottom: 3rem;
+            }
+
+            .alert-box {
+                background: rgba(255, 0, 0, 0.1);
+                border: 2px solid #ff0000;
+                border-radius: 10px;
+                padding: 2rem;
+                max-width: 800px;
+                animation: warning 1.5s infinite;
+            }
+
+            @keyframes warning {
+                0%, 100% { border-color: #ff0000; }
+                50% { border-color: #ff6666; }
+            }
+
+            .alert-box h2 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .alert-box p {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+
+            /* Slide 2 - Problema */
+            .slide-2 {
+                background: linear-gradient(135deg, #001133 0%, #000066 100%);
+            }
+
+            .slide-2 h1 {
+                font-size: 3.5rem;
+                color: #0099ff;
+                margin-bottom: 3rem;
+            }
+
+            .problem-stats {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+                margin-bottom: 3rem;
+                max-width: 1200px;
+            }
+
+            .stat-card {
+                background: rgba(255, 0, 0, 0.1);
+                border-left: 5px solid #ff0000;
+                padding: 2rem;
+                border-radius: 10px;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+                color: #ff0000;
+                font-weight: bold;
+                margin-bottom: 1rem;
+            }
+
+            .stat-text {
+                font-size: 1.2rem;
+                color: #fff;
+            }
+
+            .highlight-quote {
+                background: #ff0000;
+                color: white;
+                padding: 2rem;
+                border-radius: 15px;
+                font-size: 1.8rem;
+                font-weight: bold;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+                max-width: 800px;
+            }
+
+            /* Slide 3 - Startup */
+            .slide-3 {
+                background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+                color: #333;
+            }
+
+            .logo-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 3rem;
+            }
+
+            .logo {
+                width: 150px;
+                height: 150px;
+                background: linear-gradient(135deg, #0099ff, #ff0000);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 4rem;
+                filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+            }
+
+            .company-info h1 {
+                font-size: 4rem;
+                color: #0033a0;
+                margin-bottom: 1rem;
+            }
+
+            .company-info .slogan {
+                font-size: 2rem;
+                color: #666;
+                font-style: italic;
+            }
+
+            /* Slide 4 - Missão */
+            .slide-4 {
+                background: linear-gradient(135deg, #001a33 0%, #003366 100%);
+            }
+
+            .slide-4 h1 {
+                font-size: 3rem;
+                color: #0099ff;
+                margin-bottom: 4rem;
+            }
+
+            .mvv-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 3rem;
+                max-width: 1200px;
+            }
+
+            .mvv-card {
+                background: rgba(0, 153, 255, 0.1);
+                border: 2px solid #0099ff;
+                border-radius: 15px;
+                padding: 2rem;
+            }
+
+            .mvv-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .mvv-title {
+                font-size: 1.5rem;
+                color: #0099ff;
+                margin-bottom: 1rem;
+                font-weight: bold;
+            }
+
+            /* Slide 5 - Equipe */
+            .slide-5 {
+                background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            }
+
+            .slide-5 h1 {
+                font-size: 3rem;
+                color: #0099ff;
+                margin-bottom: 4rem;
+            }
+
+            .team-container {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+                max-width: 1000px;
+            }
+
+            .team-card {
+                background: rgba(0, 153, 255, 0.1);
+                border: 2px solid #0099ff;
+                border-radius: 15px;
+                padding: 2rem;
+                transition: transform 0.3s ease;
+            }
+
+            .team-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(0, 153, 255, 0.3);
+            }
+
+            .team-avatar {
+                width: 80px;
+                height: 80px;
+                background: linear-gradient(135deg, #0099ff, #ff0000);
+                border-radius: 50%;
+                margin: 0 auto 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+            }
+
+            .team-role {
+                font-size: 1.5rem;
+                color: #0099ff;
+                font-weight: bold;
+                margin-bottom: 0.5rem;
+            }
+
+            /* Slide 6 - Produto */
+            .slide-6 {
+                background: linear-gradient(135deg, #000033 0%, #000066 100%);
+            }
+
+            .slide-6 h1 {
+                font-size: 3.5rem;
+                color: #0099ff;
+                margin-bottom: 2rem;
+            }
+
+            .slide-6 .subtitle {
+                font-size: 1.5rem;
+                color: #66ccff;
+                margin-bottom: 3rem;
+            }
+
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                max-width: 1200px;
+            }
+
+            .feature-card {
+                background: rgba(0, 153, 255, 0.1);
+                border: 2px solid #0099ff;
+                border-radius: 15px;
+                padding: 2rem;
+                transition: all 0.3s ease;
+            }
+
+            .feature-card:hover {
+                background: rgba(0, 153, 255, 0.2);
+                transform: scale(1.05);
+            }
+
+            .feature-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                color: #0099ff;
+            }
+
+            .feature-title {
+                font-size: 1.3rem;
+                color: #0099ff;
+                font-weight: bold;
+                margin-bottom: 1rem;
+            }
+
+            /* Slide 7 - Modelo de Negócio */
+            .slide-7 {
+                background: linear-gradient(135deg, #003300 0%, #006600 100%);
+            }
+
+            .slide-7 h1 {
+                font-size: 3rem;
+                color: #00ff00;
+                margin-bottom: 4rem;
+            }
+
+            .revenue-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 3rem;
+                max-width: 1200px;
+                margin-bottom: 3rem;
+            }
+
+            .revenue-card {
+                background: rgba(0, 255, 0, 0.1);
+                border: 2px solid #00ff00;
+                border-radius: 15px;
+                padding: 2rem;
+            }
+
+            .revenue-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                color: #00ff00;
+            }
+
+            .revenue-title {
+                font-size: 1.3rem;
+                color: #00ff00;
+                font-weight: bold;
+                margin-bottom: 1rem;
+            }
+
+            .roi-highlight {
+                background: #00ff00;
+                color: #003300;
+                padding: 2rem;
+                border-radius: 15px;
+                font-size: 1.5rem;
+                font-weight: bold;
+                max-width: 800px;
+            }
+
+            /* Slide 8 - Marketing */
+            .slide-8 {
+                background: linear-gradient(135deg, #330033 0%, #660066 100%);
+            }
+
+            .slide-8 h1 {
+                font-size: 3rem;
+                color: #ff66ff;
+                margin-bottom: 3rem;
+            }
+
+            .campaign-slogan {
+                font-size: 2.5rem;
+                color: #ff0066;
+                margin-bottom: 3rem;
+                font-weight: bold;
+                text-shadow: 0 0 20px rgba(255, 0, 102, 0.5);
+            }
+
+            .marketing-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+                max-width: 1000px;
+            }
+
+            .marketing-card {
+                background: rgba(255, 102, 255, 0.1);
+                border: 2px solid #ff66ff;
+                border-radius: 15px;
+                padding: 2rem;
+            }
+
+            .marketing-card h3 {
+                color: #ff66ff;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+            }
+
+            /* Slide 9 - Diferencial */
+            .slide-9 {
+                background: linear-gradient(135deg, #1a1a00 0%, #333300 100%);
+            }
+
+            .slide-9 h1 {
+                font-size: 3rem;
+                color: #ffff00;
+                margin-bottom: 4rem;
+            }
+
+            .differentials-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+                max-width: 1000px;
+            }
+
+            .differential-card {
+                background: rgba(255, 255, 0, 0.1);
+                border: 2px solid #ffff00;
+                border-radius: 15px;
+                padding: 2rem;
+                position: relative;
+            }
+
+            .differential-card::before {
+                content: '⭐';
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                font-size: 1.5rem;
+            }
+
+            .differential-card h3 {
+                color: #ffff00;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+            }
+
+            /* Slide 10 - Mercado */
+            .slide-10 {
+                background: linear-gradient(135deg, #001133 0%, #002266 100%);
+            }
+
+            .slide-10 h1 {
+                font-size: 3rem;
+                color: #3399ff;
+                margin-bottom: 4rem;
+            }
+
+            .market-stats {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem;
+                max-width: 1000px;
+                margin-bottom: 3rem;
+            }
+
+            .market-card {
+                background: rgba(51, 153, 255, 0.1);
+                border: 2px solid #3399ff;
+                border-radius: 15px;
+                padding: 3rem;
+            }
+
+            .market-number {
+                font-size: 4rem;
+                color: #3399ff;
+                font-weight: bold;
+                margin-bottom: 1rem;
+            }
+
+            .market-highlight {
+                font-size: 1.5rem;
+                color: #66ccff;
+            }
+
+            /* Slide 11 - Investimento */
+            .slide-11 {
+                background: linear-gradient(135deg, #330000 0%, #660000 100%);
+            }
+
+            .slide-11 h1 {
+                font-size: 3.5rem;
+                color: #ff3333;
+                margin-bottom: 3rem;
+            }
+
+            .investment-container {
+                max-width: 800px;
+            }
+
+            .investment-amount {
+                font-size: 4rem;
+                color: #ff3333;
+                font-weight: bold;
+                margin-bottom: 2rem;
+                text-shadow: 0 0 30px rgba(255, 51, 51, 0.5);
+            }
+
+            .investment-subtitle {
+                font-size: 1.5rem;
+                color: #ff9999;
+                margin-bottom: 3rem;
+            }
+
+            .investment-goals {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-bottom: 3rem;
+            }
+
+            .goal-card {
+                background: rgba(255, 51, 51, 0.1);
+                border: 2px solid #ff3333;
+                border-radius: 15px;
+                padding: 2rem;
+            }
+
+            .goal-card h3 {
+                color: #ff3333;
+                margin-bottom: 1rem;
+            }
+
+            .final-cta {
+                background: #ff3333;
+                color: white;
+                padding: 2rem;
+                border-radius: 15px;
+                font-size: 1.5rem;
+                font-weight: bold;
+                box-shadow: 0 0 30px rgba(255, 51, 51, 0.5);
+                line-height: 1.6;
+            }
+
+            /* Slide 12 - Encerramento */
+            .slide-12 {
+                background: linear-gradient(135deg, #000033 0%, #003366 100%);
+            }
+
+            .slide-12 h1 {
+                font-size: 4rem;
+                color: #0099ff;
+                margin-bottom: 3rem;
+            }
+
+            .closing-logo {
+                width: 150px;
+                height: 150px;
+                background: linear-gradient(135deg, #0099ff, #ff0000);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 3rem;
+                font-size: 4rem;
+                animation: pulse 2s infinite;
+            }
+
+            .closing-message {
+                font-size: 2rem;
+                color: #66ccff;
+                font-style: italic;
+                max-width: 800px;
+                margin: 0 auto 3rem;
+                line-height: 1.4;
+            }
+
+            .closing-contact {
+                font-size: 1.2rem;
+                color: #0099ff;
+                line-height: 1.6;
+            }
+
+            /* Controles */
+            .controls {
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                gap: 1rem;
+                z-index: 1000;
+            }
+
+            .control-btn {
+                background: rgba(0, 153, 255, 0.8);
+                color: white;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 25px;
+                cursor: pointer;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+            }
+
+            .control-btn:hover {
+                background: #0099ff;
+                transform: scale(1.05);
+            }
+
+            .slide-counter {
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: rgba(0, 0, 0, 0.7);
+                color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                z-index: 1000;
+                font-size: 1.2rem;
+            }
+
+            /* Responsivo */
+            @media (max-width: 768px) {
+                .slide {
+                    padding: 1rem;
+                }
+                
+                .slide h1 {
+                    font-size: 2.5rem !important;
+                }
+                
+                .problem-stats,
+                .mvv-container,
+                .team-container,
+                .features-grid,
+                .revenue-container,
+                .marketing-grid,
+                .differentials-grid,
+                .market-stats,
+                .investment-goals {
+                    grid-template-columns: 1fr !important;
+                    gap: 1.5rem !important;
+                }
+                
+                .logo-container {
+                    flex-direction: column;
+                    gap: 2rem;
+                }
+                
+                .logo {
+                    width: 100px;
+                    height: 100px;
+                    font-size: 3rem;
+                }
+                
+                .company-info h1 {
+                    font-size: 3rem !important;
+                }
+            }
